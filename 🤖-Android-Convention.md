@@ -1,4 +1,4 @@
-## 1. Architecture
+# 1. Architecture
 
 <img width="732" height="645" alt="image" src="https://github.com/user-attachments/assets/1ad4e241-f9dc-47e9-a990-76242c30f83f" />
 
@@ -17,9 +17,7 @@
 
 </aside>
 
-### 📋 Architecture 규칙
-
----
+## 📋 Architecture 규칙
 
 ### 1. ViewModel 제약사항
 
@@ -27,8 +25,7 @@
 - 플랫폼 독립적인 코드 작성 필수
 - `ViewModel`에는 `AAC`을 제외한 안드로이드 프레임워크 관련 코드가 없어야함
 - [[Reference](https://medium.com/androiddevelopers/viewmodels-and-livedata-patterns-antipatterns-21efaef74a54)](https://medium.com/androiddevelopers/viewmodels-and-livedata-patterns-antipatterns-21efaef74a54)
-
-[[번역본](https://www.notion.so/22cee47a09a3801789a0fbafccab3c7b?pvs=21)](https://www.notion.so/22cee47a09a3801789a0fbafccab3c7b?pvs=21)
+- [[Reference 번역본](https://www.notion.so/22cee47a09a3801789a0fbafccab3c7b?pvs=21)](https://www.notion.so/22cee47a09a3801789a0fbafccab3c7b?pvs=21)
 
 ### 2. 도메인 모듈 분리
 
@@ -78,7 +75,7 @@ sealed interface [화면명]UiEvent {
 - **Interface명**: `{Screen}UiEvent` 형태 (예: `MainUiEvent`, `ProfileUiEvent`)
 - **UiEvent 접미사** 필수
 
-## 2. Event Class Naming Convention
+### Event Class Naming Convention
 
 ### 동작별 접두사
 
@@ -98,7 +95,7 @@ sealed interface MainUiEvent {
 }
 ```
 
-### 구체적인 명명 예시
+**구체적인 명명 예시**
 
 ```kotlin
 sealed interface MainUiEvent {
@@ -142,7 +139,7 @@ class [Screen]ViewModel(
 - `List`를 가져오는 `UseCase`의 이름은 `GetXXXListUseCase`와 같이 정의
     - 함수의 경우 `getXXXs`()로 정의되나 단수를 가져오는 `UseCase`와 혼동의 우려가 있기때문에 `UseCase`이름은 `List`를 붙인다.
 
-### **4. 네트워크 모델**
+## **4. 네트워크 모델**
 
 - 요청 모델 : xxxRequest
 - 응답 모델 : xxxResponse
@@ -170,7 +167,7 @@ implementation 'gun0912.ted:tedpermission-rx2:2.2.0' <- O
 # IDE
 아래 사항들을 제외한 이외의 설정들은 자율에 맡긴다.
 
-## Trailing comma
+### Trailing comma
 
 불필요한 code change를 줄이기 위해 trailing comma를 사용한다.
 예를 들면, trailing comma를 쓰지 않은 클래스에 새로운 필드를 추가하려면 관련없는 위쪽 라인에 `,`를 추가해주어야 하는데 이러한 일을 피하기 위함이다.
