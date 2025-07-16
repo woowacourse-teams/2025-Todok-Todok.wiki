@@ -1,6 +1,6 @@
 ## 1. Architecture
 
-![image.png](attachment:f0b9364f-0fdd-4856-a8f3-5fea7dc67c05:image.png)
+<img width="732" height="645" alt="image" src="https://github.com/user-attachments/assets/1ad4e241-f9dc-47e9-a990-76242c30f83f" />
 
 ### **🔥 Architecture** : `MVVM`  + `Repository Pattern` + `DataSource`
 
