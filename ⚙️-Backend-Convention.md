@@ -185,3 +185,26 @@ public void register(
   - `DirtiesContext`는 사용하지 않는다.
   - 대신 테스트마다 데이터 초기화를 수행한다.
   - `RestAssured`를 사용해 E2E 테스트한다.
+
+### 11.3 Nested Class
+  - 테스트 케이스가 많이 나뉘는 경우 부분적으로 사용한다.
+
+### 11.4 테스트 메서드명
+  - 기본적으로 프로덕션 코드의 메서드명과 동일하게 영어로 작성하고, `Test`를 추가한다.
+  - `DisplayName` 어노테이션을 활용하여 한글로 부가설명을 작성한다.
+
+### 11.5 주석
+  - 테스트마다 `given, when, then` 주석을 작성한다.
+  - 분야가 합쳐지는 경우 `-` 으로 구분한다.
+    ```java
+    void test() {
+      // given
+      // when
+      // then
+    }
+
+    void test() {
+      // given
+      // when - then
+    }
+    ```
