@@ -74,6 +74,17 @@
   - Service와 Controller가 동일한 DTO를 사용한다.
   - DTO는 application 레이어에 위치한다.
   - `record`를 사용한다.
+  - 인자마다 한 줄 띄운다.
+    ```java
+    public record DomainRequest(
+        @NotBlank(message = "필수값)
+        String name,
+	
+        @Email(message = "이메일 형식 시켜줘요)
+        String email
+    ) {
+    }
+    ```
   - request, response 고정, 앞부분은 자유롭게 네이밍한다.
     - request와 response의 스펙이 같아도, DTO는 공용하지 않는다.
     - request와 response 패키지를 분리한다.
@@ -151,13 +162,18 @@ public class Member extends TimeStamp {
 
 ## 9. 인자
   - 메서드 생성 시, 모든 인자에 `final`을 붙인다.
-  - 파라미터 개수가 한 개여도 개행 통일한다.
+  - 컨트롤러, DTO만 가독성을 위해 파라미터 개수가 한 개여도 개행 통일한다.
+  - 그 외에는 파라미터 개수가 한 개면 개행하지 않는다.
 
 ```java
-public void register(
+public void registerController(
     final String title
 ) {
     ...
+}
+
+public void register(final String title) {
+  ...
 }
 
 public void register(
@@ -172,7 +188,10 @@ public void register(
 ### 10.1 Message Convention
   - 모든 메시지의 마지막에는 `.`을 제외한다.
 
-### 10.2 주석
+### 10.2 변수
+  - 불변을 위해 메서드 내 모든 변수에 `final`을 붙인다.
+
+### 10.3 주석
   - 주석은 `commit` 하지 않는다.
 
 ## 11. 테스트
