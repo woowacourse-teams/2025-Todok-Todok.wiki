@@ -5,14 +5,12 @@
 ### **🔥 Architecture** : `MVVM`  + `Repository Pattern` + `DataSource`
 
 <aside>
-💡
-
-**MVVM(Model-View-ViewModel)은 UI와 비즈니스 로직을 분리하는 소프트웨어 아키텍처 패턴**
+💡 **MVVM(Model-View-ViewModel)은 UI와 비즈니스 로직을 분리하는 소프트웨어 아키텍처 패턴**
 
 **View**: 유저와 상호작용하고 UI 렌더링을 담당
 
 **ViewModel**: 유저와 상호작용해 비즈니스 로직을 요청하는 중간다리 역할로, `View`의 상태 관리와 `Model`과의 데이터 통신을 담당
-
+ㅌ
 **Model**: 실제 데이터와 비즈니스 로직을 처리하는 계층으로 DB, API와의 상호작용 수행
 
 </aside>
@@ -29,19 +27,12 @@
 
 ### 2. 도메인 모듈 분리
 
-<aside>
-💡
-
-**목적** : 도메인에 `Framework` 의존성이 주입되는 실수를 방지하기 위함
-
-</aside>
+💡 도메인에 `Framework` 의존성이 주입되는 실수를 방지하기 위함
 
 ### 3. Repository Pattern
 
 <aside>
-💡
-
-데이터 접근 로직을 추상화하여 데이터 소스와 비즈니스 로직을 분리하는 패턴
+💡 데이터 접근 로직을 추상화하여 데이터 소스와 비즈니스 로직을 분리하는 패턴
 
 </aside>
 
@@ -52,9 +43,7 @@
 ### 4. DataSource
 
 <aside>
-💡
-
-실제 데이터에 접근하는 구체적인 구현체
+💡 실제 데이터에 접근하는 구체적인 구현체
 
 </aside>
 
@@ -151,57 +140,6 @@ class [Screen]ViewModel(
     )
     
     ```
-
-# Gradle
-## Dependencies
-
-- 라이브러리를 추가할때 꼭 외부 라이브러리의 라이센스 고지를 추가한다.
-- 라이브러리의 버전은 +로 적지 않고 명시한다.
-
-```java
-implementation 'gun0912.ted:tedpermission-rx2:2.2.0' <- O
-//implementation 'gun0912.ted:tedpermission-rx2:2.+' <- X
-
-```
-
-# IDE
-아래 사항들을 제외한 이외의 설정들은 자율에 맡긴다.
-
-### Trailing comma
-
-불필요한 code change를 줄이기 위해 trailing comma를 사용한다.
-예를 들면, trailing comma를 쓰지 않은 클래스에 새로운 필드를 추가하려면 관련없는 위쪽 라인에 `,`를 추가해주어야 하는데 이러한 일을 피하기 위함이다.
-
-### 설정 방법
-
-- Preferences | Editor | Code Style | Kotlin | Other
-- Use trailing comma 체크
-
-```kotlin
-// 설정 전
-data class User(
-    val name: String,
-    val email: String
-)
-
-// 설정 후
-data class User(
-    val name: String,
-    val email: String,
-)
-
-```
-
-## Wildcard import 🚫
-
-import가 꼬이는 현상을 방지하기 위해 Wildcard import 설정은 사용하지 않고,
-single name import 설정만 사용
-
-### 설정 방법
-
-- Preferences | Editor | Code Style | Kotlin | Imports
-- Use single name import 체크
-
 # Resource
 
 <h2>Layout</h2>
@@ -341,11 +279,6 @@ layout_ | <include/>로 재사용되는 공통의 layout
 &lt;style name=&quot;TextAppearance.HeyDealer.Headline2&quot; parent=&quot;Base.TextAppearance.HeyDealer.Headline&quot;&gt;...&lt;/style&gt;
 
 </code></pre>
-<h2>Attribute</h2>
-<ul>
-<li>Attribute이름은 <code>camelCase</code>로 한다.</li>
-</ul>
-<pre><code class="language-xml">&lt;attr name=&quot;numStars&quot; format=&quot;integer&quot; /&gt;
 
 </code></pre>
 <ul>
@@ -622,10 +555,6 @@ layout_ | <include/>로 재사용되는 공통의 layout
 
 ## 1. 개념 (Concepts)
 
-### 비교 (Comparison)
-
-- Boolean 비교 시 `if (a?.b?.isTraded ?: false)` 보다는 `if (a?.b?.isTraded == true)` 방식 사용
-
 ### Custom Accessor VS Function VS Property
 
 - **행동을 나타내는 개념**: `function` 사용
@@ -633,28 +562,6 @@ layout_ | <include/>로 재사용되는 공통의 layout
 - **고정된 값**: 매번 계산하지 않도록 `property` 사용
 
 ## 2. 네이밍 규칙 (Naming Rules)
-
-### Package 명명 규칙
-
-- 소문자로 작성
-
-```kotlin
-package kr.co.prnd.domain
-```
-
-- underscore(`_`) 사용 금지
-
-```kotlin
-// WRONG!
-package kr.co.prnd.domain_module
-
-```
-
-- 불가피하게 연결된 단어 사용 시 camelCase 허용
-
-```kotlin
-package com.example.myProject
-```
 
 ### 함수 이름 규칙
 
@@ -671,25 +578,16 @@ package com.example.myProject
 - Return이 있는 데이터 불러오기: `getXXX()`
 - 특정 객체 찾기: `findXXX()`
 
-### 복수형 처리
-
-- 복수형 데이터는 뒤에 's' 붙이기
-
-```kotlin
-getBrands()// O
-getBrandList()// X
-
-```
-
 ### 팩토리 메서드
 
-- 팩토리 메서드 네이밍: `create()`
+- `팩토리 메서드 네이밍: 상위 클래스명()`
 
-```kotlin
-companion object {
-    fun create()
+```
+class Foo{
+  companion object {
+    fun Foo()
+  }
 }
-
 ```
 
 ## 3. Listener 규칙
