@@ -94,6 +94,7 @@
 
 ### 4.2 response DTO 형식
   - 안드로이드와 논의하여 수정이 필요하다면 수정한다.
+
 |method|statusCode|return|
 |:--:|:--:|:--:|
 |post|201|id|
