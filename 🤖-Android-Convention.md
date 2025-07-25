@@ -1,11 +1,10 @@
 # 1. Architecture
 
-<img width="732" height="645" alt="image" src="https://github.com/user-attachments/assets/1ad4e241-f9dc-47e9-a990-76242c30f83f" />
+<img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/1ad4e241-f9dc-47e9-a990-76242c30f83f" />
 
 ### **🔥 Architecture** : `MVVM`  + `Repository Pattern` + `DataSource`
 
-<aside>
-💡 **MVVM(Model-View-ViewModel)은 UI와 비즈니스 로직을 분리하는 소프트웨어 아키텍처 패턴**
+💡 MVVM(Model-View-ViewModel) : UI와 비즈니스 로직을 분리하는 소프트웨어 아키텍처 패턴
 
 **View**: 유저와 상호작용하고 UI 렌더링을 담당
 
@@ -187,16 +186,6 @@ layout_ | <include/>로 재사용되는 공통의 layout
 <li>여러 군데에서 재사용되는 개념이라면 변수로 정의해서 <code>@dimen/xxx</code>와 같이 사용</li>
 <li>그렇지 않다면 명시적으로 <code>16dp</code>와 같이 작성</li>
 </ul>
-<h3>Margin/Padding</h3>
-<ul>
-<li>대부분의 <code>margin/padding</code>은 아래 정의된 <code>space_xxx</code>로만 사용되도록 한다.</li>
-</ul>
-<pre><code class="language-xml">&lt;dimen name=&quot;space_x_small&quot;&gt;8dp&lt;/dimen&gt;
-&lt;dimen name=&quot;space_small&quot;&gt;12dp&lt;/dimen&gt;
-&lt;dimen name=&quot;space_median&quot;&gt;16dp&lt;/dimen&gt;
-&lt;dimen name=&quot;space_s_large&quot;&gt;18dp&lt;/dimen&gt;
-&lt;dimen name=&quot;space_large&quot;&gt;20dp&lt;/dimen&gt;
-&lt;dimen name=&quot;space_x_large&quot;&gt;24dp&lt;/dimen&gt;
 
 </code></pre>
 <ul>
@@ -241,64 +230,8 @@ layout_ | <include/>로 재사용되는 공통의 layout
         \\\\n문단 세번째줄&lt;/string&gt;
 
 </code></pre>
-<h2>Theme/Style</h2>
-<ul>
-<li>Theme는 <code>theme.xml</code>, Style은 <code>style.xml</code>에 추가한다.</li>
-<li>1번만 쓰이는 경우에는 style을 만들지 않는다.
-(단, 앞으로 재사용될 가능성이 높은 경우에는 가능)</li>
-<li>모든 style은 parent를 갖는다.</li>
-</ul>
-<h3>Naming</h3>
-<ul>
-<li><code>style</code>의 이름은 <code>parent</code>의 이름패턴과 맞춘다</li>
-</ul>
-<pre><code class="language-xml">&lt;style name=”Widget.HeyDealer.Button” parent=”@style/Widget.AppCompat.Button”&gt;
-...
-&lt;/style&gt;
 
-</code></pre>
-<ul>
-<li>parent에서 일부 내용만 수정하고자 하는경우, parent이름 뒤에 달라진 내용의 내용을 추가해준다</li>
-</ul>
-<pre><code class="language-xml">&lt;style name=&quot;Theme.HeyDealer.Transparent&quot; parent=&quot;Theme.HeyDealer&quot;&gt;
-...
-&lt;/style&gt;
-
-</code></pre>
-<ul>
-<li>Base Style과 Theme의 경우는 앞에 <code>Base</code>를 붙인다.</li>
-</ul>
-<pre><code class="language-xml">&lt;style name=&quot;Base.Theme&quot; parent=&quot;...&quot; /&gt;
-&lt;style name=&quot;Base.Theme.Transparent&quot;&gt;...&lt;/style&gt;
-&lt;style name=&quot;HeyDealerTheme&quot; parent=&quot;Base.Theme&quot;&gt;...&lt;/style&gt;
-&lt;style name=&quot;HeyDealerTheme.Transparent&quot; parent=&quot;Base.Theme.Transparent&quot; /&gt;
-
-&lt;style name=&quot;Base.TextAppearance.HeyDealer&quot; parent=&quot;...&quot;&gt;...&lt;/style&gt;
-&lt;style name=&quot;Base.TextAppearance.HeyDealer.Headline&quot;&gt;...&lt;/style&gt;
-&lt;style name=&quot;TextAppearance.HeyDealer.Headline1&quot; parent=&quot;Base.TextAppearance.HeyDealer.Headline&quot;&gt;...&lt;/style&gt;
-&lt;style name=&quot;TextAppearance.HeyDealer.Headline2&quot; parent=&quot;Base.TextAppearance.HeyDealer.Headline&quot;&gt;...&lt;/style&gt;
-
-</code></pre>
-
-</code></pre>
-<ul>
-<li>기존에 정의되어있는 <code>android:xxx</code>와 같은 동작을 유도하는 경우, 이 tag를 재사용한다.</li>
-</ul>
-<pre><code class="language-xml">&lt;declare-styleable name=&quot;SpannedGridLayoutManager&quot;&gt;
- &lt;attr name=&quot;android:orientation&quot; /&gt;
-...
-&lt;/declare-styleable&gt;
-
-</code></pre>
-<h2>Color</h2>
-<ul>
-<li>Color 이름은</li>
-</ul>
-<h2>기타</h2>
-<ul>
-<li><code>android:xxxLeft/android:xxxRight</code> 대신 <code>android:xxxStart/android:xxxEnd</code>로 사용한다.(기타 Left/Right로 사용하는 부분 모두)</li>
-</ul>
-<!-- notionvc: 307d132d-5c21-407f-abb5-976f95e619aa -->## Layout
+## Layout
 
 - `<WHAT>_<WHERE>`
 
@@ -506,45 +439,6 @@ layout_ | <include/>로 재사용되는 공통의 layout
 ...
 </style>
 
-```
-
-- Base Style과 Theme의 경우는 앞에 `Base`를 붙인다.
-
-```xml
-<style name="Base.Theme" parent="..." />
-<style name="Base.Theme.Transparent">...</style>
-<style name="HeyDealerTheme" parent="Base.Theme">...</style>
-<style name="HeyDealerTheme.Transparent" parent="Base.Theme.Transparent" />
-
-<style name="Base.TextAppearance.HeyDealer" parent="...">...</style>
-<style name="Base.TextAppearance.HeyDealer.Headline">...</style>
-<style name="TextAppearance.HeyDealer.Headline1" parent="Base.TextAppearance.HeyDealer.Headline">...</style>
-<style name="TextAppearance.HeyDealer.Headline2" parent="Base.TextAppearance.HeyDealer.Headline">...</style>
-
-```
-
-## Attribute
-
-- Attribute이름은 `camelCase`로 한다.
-
-```xml
-<attr name="numStars" format="integer" />
-
-```
-
-- 기존에 정의되어있는 `android:xxx`와 같은 동작을 유도하는 경우, 이 tag를 재사용한다.
-
-```xml
-<declare-styleable name="SpannedGridLayoutManager">
- <attr name="android:orientation" />
-...
-</declare-styleable>
-
-```
-
-## Color
-
-- Color 이름은
 
 ## 기타
 
