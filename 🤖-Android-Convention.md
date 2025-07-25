@@ -403,46 +403,6 @@ layout_ | <include/>로 재사용되는 공통의 layout
 - `all_yes`: 네
 - `all_ok_understand`: 여러 Dialog에서 `네, 알겠습니다`로 쓰이는 공통의 텍스트
 
-### 문단
-
-- 문단형태의 긴 문자열로 개행(`\\n`)이 필요한 경우, `\\n`을 다음줄의 앞에 쓴다.
-
-```xml
- <string name="sample">문단 첫번째줄
-        \\n문단 두번째줄
-        \\n문단 세번째줄</string>
-
-```
-
-## Theme/Style
-
-- Theme는 `theme.xml`, Style은 `style.xml`에 추가한다.
-- 1번만 쓰이는 경우에는 style을 만들지 않는다.
-(단, 앞으로 재사용될 가능성이 높은 경우에는 가능)
-- 모든 style은 parent를 갖는다.
-
-### Naming
-
-- `style`의 이름은 `parent`의 이름패턴과 맞춘다
-
-```xml
-<style name=”Widget.HeyDealer.Button” parent=”@style/Widget.AppCompat.Button”>
-...
-</style>
-
-```
-
-- parent에서 일부 내용만 수정하고자 하는경우, parent이름 뒤에 달라진 내용의 내용을 추가해준다
-
-```xml
-<style name="Theme.HeyDealer.Transparent" parent="Theme.HeyDealer">
-...
-</style>
-
-
-## 기타
-
-- `android:xxxLeft/android:xxxRight` 대신 `android:xxxStart/android:xxxEnd`로 사용한다.(기타 Left/Right로 사용하는 부분 모두)
 
 # Kotlin
 # Kotlin 코드 컨벤션 가이드
