@@ -16,8 +16,6 @@
 
 다음 컴포넌트는 반드시 단위 테스트를 작성합니다.
 
-이는 **공식 Android Testing 가이드**의 권장사항을 따릅니다.
-
 ## 🔄 단위 테스트 원칙
 
 - Android SDK, Context, Room, Retrofit 등은 직접 사용하지 않음
