@@ -25,7 +25,7 @@
 ### 1. ViewModel
 
 - 상태 로직, 이벤트 처리, 비즈니스 분기 검증
-- Repository 등은 모두 Fake 으로 대체
+- Repository 등은 모두 Fake/mockk 으로 대체
 
 📄 예:
 
@@ -38,7 +38,7 @@ assertThat(viewModel.state.value).isEqualTo(ExpectedState)
 ### 2. Repository (데이터 레이어)
 
 - 외부 소스(Room, Retrofit 등)와 분리하여 내부 캐싱 및 병합 로직 검증
-- RemoteDataSource, LocalDataSource는 Fake 사용
+- RemoteDataSource, LocalDataSource는 Fake/mockk 사용
 
 📄 예:
 
