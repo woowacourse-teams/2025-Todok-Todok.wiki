@@ -20,7 +20,7 @@
 
 - Android SDK, Context, Room, Retrofit 등은 직접 사용하지 않음
 - 가능한 경우 `test/` 디렉토리에서 JVM 기반 테스트로 작성
-- 외부 의존성은 반드시 Fake으로 대체
+- 외부 의존성은 반드시 Fake/mockk으로 대체
 
 ### 1. ViewModel
 
