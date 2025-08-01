@@ -199,7 +199,7 @@ public void register(
 ### 11.1 고전파 ? 런던파 ?
   - 고전파 : 슬라이스 테스트 중시
   - 런던파 : End To End 중시
-  - 결론 : `domain`은 슬레이스 테스트, 그 외는 End To End로 테스트한다.
+  - 결론 : `domain`은 슬라이스 테스트, 그 외는 End To End로 테스트한다.
 
 ### 11.2 E2E 테스트 설정
   - `DirtiesContext`는 사용하지 않는다.
