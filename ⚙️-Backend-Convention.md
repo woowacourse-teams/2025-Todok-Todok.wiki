@@ -205,6 +205,8 @@ public void register(
   - `DirtiesContext`는 사용하지 않는다.
   - 대신 테스트마다 데이터 초기화를 수행한다.
   - `RestAssured`를 사용해 E2E 테스트한다.
+  - `List` 조회 API에 한해서만 `size`를 검증한다.
+  - 나머지 API는 상태코드만 검증한다.
 
 ### 11.3 Nested Class
   - 테스트 케이스가 많이 나뉘는 경우 부분적으로 사용한다.
@@ -212,6 +214,7 @@ public void register(
 ### 11.4 테스트 메서드명
   - 기본적으로 프로덕션 코드의 메서드명과 동일하게 영어로 작성하고, `Test`를 추가한다.
   - `DisplayName` 어노테이션을 활용하여 한글로 부가설명을 작성한다.
+  - `DisplayName` 문구는 `xx를 하면 예외가 발생한다`, ``xx를 한다`의 형식으로 작성한다.
 
 ### 11.5 주석
   - 테스트마다 `given, when, then` 주석을 작성한다.
@@ -228,3 +231,6 @@ public void register(
       // when - then
     }
     ```
+
+### 11.6 여러 개 테스트
+  - 여러 개의 테스트를 한 번에 할 때는 `assertSoftly`가 아닌 `assertAll`을 사용한다.
