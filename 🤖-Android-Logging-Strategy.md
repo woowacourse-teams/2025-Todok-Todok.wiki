@@ -83,7 +83,7 @@ Crashlytics 연동 | Tree 커스터마이징으로 매우 쉬움 | 수동 연동
 - Android 플랫폼에 종속적이고 멀티플랫폼을 지원하지 않는다.
     - 순수 `Kotlin` 모듈에는 적용할 수 없다.
 
-### 2. [Loogger](https://github.com/orhanobut/logger)](https://github.com/orhanobut/logger)
+### 2. [Loogger](https://github.com/orhanobut/logger)(https://github.com/orhanobut/logger)
 - `orhanobut`이 만든 Android용 로깅 라이브러리
 - **가독성 높은 포맷팅**이 장점 (테두리, JSON, XML pretty print 지원)
 - 복잡한 설정 없이도 로그를 보기 좋게 출력할 수 있다.
