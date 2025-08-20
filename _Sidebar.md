@@ -10,6 +10,7 @@
 - [[💬 Android 코드 리뷰 프로세스 | 🤖 Android 코드 리뷰 프로세스]]
 - [[🧪 Android 테스트 전략 | 🤖 Android 테스트 전략]]
 - [[🥕 Android Logging Strategy | 🤖 Android Logging Strategy]]
+- [[📓 Android Release Notes | 🤖 Android Release Notes ]]
 
 ## ⚙️ Backend
 - [[🛠️ Backend 기술 선정 | ⚙️ Backend 기술 선정]]
