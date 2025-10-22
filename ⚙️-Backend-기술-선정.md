@@ -5,7 +5,7 @@
   - 지원 기간을 고려하여 LTS 버전 중 제일 최신 버전인 21로 선택했습니다.
 
 ## 2. Spring, Spring Boot
-### 사용 버전 : `6.2.8`, `3.4.4`
+### 사용 버전 : `6.2.8`, `3.4.7`
 ### 사용 이유 
   - 백엔드 팀원 모두가 Spring Framework에 익숙해 러닝커브를 최소화할 수 있습니다.
   - [Spring Boot 공식 Support](https://spring.io/projects/spring-boot#support)에 따르면, 현재 사용 가능한 최신 버전은 `3.5.x` 버전이지만, Release 날짜가 약 1달 밖에 되지 않아 위험성을 파악하기 어렵다고 판단했습니다.  
